@@ -7,8 +7,9 @@ layout.
 ## Outputs
 
 ```text
-docs/technical-report/relatorio-tecnico.pdf                     23 pages, A4
-docs/technical-report/apresentacao/vidreys-report_london-digital-twin.pdf   15 slides, 1280×720
+docs/technical-report/relatorio-tecnico.pdf                     22 pages, A4
+docs/technical-report/apresentacao/vidreys-report_london-digital-twin.pdf   16 slides, 1280×720
+docs/technical-report/apresentacao-tecnica/vidreys-report_london-digital-twin-technical.pdf  16 slides, technical companion
 docs/technical-report/assets/vidrey-logo-dark.svg               slides
 docs/technical-report/assets/vidrey-logo-light.svg              report
 docs/technical-report/assets/vidrey-logo-light.pdf              LaTeX cover
@@ -30,10 +31,13 @@ copy main.pdf relatorio-tecnico.pdf
 
 # Slides (HTML → PDF + overflow audit)
 python docs/technical-report/apresentacao/gerar_apresentacao.py
+
+# Technical companion deck
+python docs/technical-report/apresentacao-tecnica/gerar_apresentacao_tecnica.py
 ```
 
 `gerar_relatorio.py --skip-screens` refreshes data/figures without recapturing the UI.
-`gerar_apresentacao.py --skip-verify` skips the Playwright overflow check.
+Both deck generators accept `--skip-verify` to skip the Playwright overflow check.
 
 ## Brand
 
@@ -47,13 +51,17 @@ python docs/technical-report/apresentacao/gerar_apresentacao.py
 
 ## Report structure
 
-`main.tex` + `secoes/` (12 sections + appendix), `tabelas/` and `figuras/` are generated,
+`main.tex` + `secoes/` (10 sections + appendix), `tabelas/` and `figuras/` are generated,
 `referencias.bib` is manual. The title page uses `assets/vidrey-logo-light.pdf`; headers carry
 the brand and the page number.
 
 Sections: introduction, architecture, sources and ingestion, data model, API, frontend,
-analytics, results, security, operations, validation, limitations; appendix with dataset
-definitions, reproduction and response examples.
+analytics, results, security and operations; an unnumbered acknowledgements note; appendix with
+dataset definitions, endpoint shapes, glossary and response examples.
+
+Sections 11 (validation) and 12 (limitations) were removed from the compiled report at the
+client's request. Their source files are archived in `secoes/arquivo/` and are not compiled. The
+report therefore ends at section 10, followed by the acknowledgements and the appendices.
 
 Key LaTeX decisions:
 
@@ -87,9 +95,22 @@ table agree even if the upstream summary changes mid-snapshot.
 then prints with Edge (`--print-to-pdf`, `@page 1280px 720px`). It runs a Playwright (Edge channel)
 audit that fails if any `.slide` has `scrollHeight > clientHeight`.
 
-The 15 slides: cover, executive summary, architecture, sources, freshness, data model, API,
-control room, status, history, demand, footfall, capacity/vintage, resilience, health. The deck
-is dated 05 December 2026; the data snapshot remains the one in `dados/resumo.json`.
+The 16 slides: cover, executive summary, architecture, sources, freshness, data model, API,
+control room, status, history, demand, footfall, capacity/vintage, resilience, health and a final
+“Thank you” slide. The deck is dated 05 December 2026; the data snapshot remains the one in
+`dados/resumo.json`.
+
+## Technical companion deck
+
+`apresentacao-tecnica/gerar_apresentacao_tecnica.py` imports the CSS, logo, font loader and slide
+helpers from the main deck generator, then builds a 16-slide technical companion. It reuses
+`dados/resumo.json`, the dark figures and the production screenshots.
+
+Slides: cover, scope/evidence, architecture, ingestion, data model, API, frontend, footfall and
+annual formulas, boardings, topology/scenarios, disruption persistence, operating snapshot,
+demand/footfall tables, data health, takeaways and thank you. Limitations appear only as
+footnotes (step-free 0/509, 2017 vintage, footfall lag), reflecting the client's request to keep
+them out of the report body.
 
 ## Pitfalls
 

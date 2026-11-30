@@ -352,6 +352,9 @@ tr:last-child td { border-bottom: 0; }
 
 .cover .links a { color: var(--muted); text-decoration: none; }
 
+a { color: var(--accent); text-decoration: none; }
+.links { font-size: 10px; color: var(--dim); }
+
 .flow { display: flex; align-items: stretch; gap: 8px; }
 .flow .node {
   flex: 1;
@@ -471,7 +474,7 @@ def stat(label: str, value: str, hint: str) -> str:
 
 
 def build(data: dict) -> str:
-    total = 15
+    total = 16
     summary = data["summary"]
     counts = data["counts"]
     history = data["history"]
@@ -947,6 +950,37 @@ def build(data: dict) -> str:
           <table><thead><tr><th>Job</th><th>Status</th><th class="num">Duration</th></tr></thead><tbody>{job_rows}</tbody></table>
           <div class="callout" style="margin-top:10px">Retention: {int_text(health.get('retention', {}).get('statusSnapshotsDays'))} days of snapshots · {int_text(health.get('retention', {}).get('syncJobsDays'))} days of jobs.</div>
         </div>
+      </div>""",
+        )
+    )
+
+    # 16 — Thank you
+    slides.append(
+        slide(
+            16,
+            total,
+            "Closing",
+            "Thank you",
+            "Questions, discussion and follow-up on the London Digital Twin.",
+            f"""
+      <div class="grid g2" style="margin-top:18px">
+        <div class="panel">
+          <h3>Authors</h3>
+          <p><strong>Andrey Moura Gouvêa</strong> · RA 270072</p>
+          <p><strong>Vitor Nogueira de Toledo</strong> · RA 255661</p>
+          <p class="links"><a href="https://www.linkedin.com/in/andrey-gouv%C3%AAa-192b65336/">linkedin.com/in/andrey-gouvêa-192b65336</a></p>
+          <p class="links"><a href="https://www.linkedin.com/in/vitor-nogueira-df/">linkedin.com/in/vitor-nogueira-df</a></p>
+        </div>
+        <div class="panel">
+          <h3>Report and deck</h3>
+          <p><strong>Vidrey's Report — Railway Audits</strong></p>
+          <p>London Subway · 05 December 2026</p>
+          <p>TfL data under OGL v3.0 · ONS under OGL v3.0 · OSM under ODbL</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:18px">
+        <strong>Thank you for your attention.</strong> The technical report and this presentation
+        are generated from the same data snapshot and remain auditable end to end.
       </div>""",
         )
     )

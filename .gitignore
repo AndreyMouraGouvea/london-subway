@@ -19,3 +19,5 @@ apps/web/public/maplibre-gl-worker.mjs
 supabase/functions/api/index.bundle.js
 supabase/functions/api/index.bundle.js.map
 docs/technical-report/main.pdf
+__pycache__/
+*.pyc

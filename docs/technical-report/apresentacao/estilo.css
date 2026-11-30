@@ -312,6 +312,9 @@ tr:last-child td { border-bottom: 0; }
 
 .cover .links a { color: var(--muted); text-decoration: none; }
 
+a { color: var(--accent); text-decoration: none; }
+.links { font-size: 10px; color: var(--dim); }
+
 .flow { display: flex; align-items: stretch; gap: 8px; }
 .flow .node {
   flex: 1;
