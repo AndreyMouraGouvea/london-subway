@@ -31,27 +31,6 @@ profile with a live measurement.
   \end{tabular}
 \end{table}
 
-\section{Reproduction}
-
-The report is generated from the public production API and the RLS-public tables. No secret is
-required. The pipeline is:
-
-\begin{verbatim}
-# 1. Fetch data, counts, figures and tables
-python docs/technical-report/gerar_relatorio.py
-
-# 2. Compile the report
-cd docs/technical-report
-tectonic main.tex
-
-# 3. Generate the presentation
-python docs/technical-report/apresentacao/gerar_apresentacao.py
-\end{verbatim}
-
-\texttt{gerar\_relatorio.py} writes \texttt{dados/resumo.json}, the generated tables, the figures
-and the macro file consumed by \texttt{main.tex}. The slide generator reads the same
-\texttt{resumo.json}, which is the mechanism that keeps the two artifacts numerically consistent.
-
 \section{Key endpoints and expected shapes}
 
 The API is documented by example rather than by an OpenAPI schema. Every successful response has
@@ -93,21 +72,21 @@ A successful envelope, abbreviated:
     "summary": {
       "linesTotal": 20,
       "stationsTotal": 509,
-      "normal": 15,
+      "normal": 14,
       "attention": 1,
-      "severe": 4,
+      "severe": 5,
       "closure": 0,
-      "disruptionsActive": 17,
-      "stationsAffected": 53
+      "disruptionsActive": 20,
+      "stationsAffected": 58
     },
     "lines": [ ... ]
   },
   "meta": {
     "source": "cache",
     "fetchedAt": "2026-11-30T18:18:03Z",
-    "ageSeconds": 82,
-    "isStale": true,
-    "dataSourceStatus": "stale",
+    "ageSeconds": 54,
+    "isStale": false,
+    "dataSourceStatus": "cached",
     "dataQuality": "reported",
     "schemaVersion": "1.0"
   }

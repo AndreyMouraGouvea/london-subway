@@ -219,7 +219,7 @@ python docs/technical-report/apresentacao/gerar_apresentacao.py
 
 Entregáveis:
 
-- `docs/technical-report/relatorio-tecnico.pdf` — relatório de 24 páginas, capa Vidrey's Report — Railway Audits, autores, RAs, LinkedIn, instituição “London Subway”.
+- `docs/technical-report/relatorio-tecnico.pdf` — relatório de 23 páginas, capa Vidrey's Report — Railway Audits, autores, RAs, LinkedIn, instituição “London Subway”.
 - `docs/technical-report/apresentacao/vidreys-report_london-digital-twin.pdf` — 18 slides no layout escuro do CCO, com mapas, gráficos e capturas reais.
 - `docs/technical-report/assets/vidrey-logo-{dark,light}.svg` e `vidrey-logo-light.pdf` — novo logótipo vetorial.
 

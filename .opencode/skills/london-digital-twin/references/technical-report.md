@@ -7,7 +7,7 @@ layout.
 ## Outputs
 
 ```text
-docs/technical-report/relatorio-tecnico.pdf                     24 pages, A4
+docs/technical-report/relatorio-tecnico.pdf                     23 pages, A4
 docs/technical-report/apresentacao/vidreys-report_london-digital-twin.pdf   18 slides, 1280×720
 docs/technical-report/assets/vidrey-logo-dark.svg               slides
 docs/technical-report/assets/vidrey-logo-light.svg              report
