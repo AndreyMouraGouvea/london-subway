@@ -11,10 +11,11 @@ never calls TfL directly.
 
 ## Current scope
 
-- **Project status (2026-11-17):** Phase 6 delivered and **live in production**
+- **Project status (2026-11-30):** Phase 6 delivered and **live in production**
   (GitHub Pages + Supabase `lgjwhvzejtcunhzsmalw`, `eu-west-2`); the project is
   in maintenance.
-  New expansions require an explicit request.
+  New expansions require an explicit request. The technical deliverables are
+  dated 05 December 2026.
 - **Production:** frontend on GitHub Pages
   (`https://andreymouragouvea.github.io/london-subway/`, deployed by GitHub
   Actions), API on the Supabase Edge Function `api`

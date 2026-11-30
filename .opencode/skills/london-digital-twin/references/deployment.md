@@ -46,7 +46,10 @@ Workers: the entrypoint is Deno/Hono with a Supabase client and shared
   its own header (TopBar is `.no-print`).
 - **2026-11-17:** Vidrey's Report briefing (`npm run briefing`) — 16-slide deck
   and a 5-page operational PDF, both with inline SVG maps. See `briefing.md`.
-- CI #20 and Deploy #15 were green at the end of the session.
+- **2026-11-30:** technical report trimmed to 10 sections (validation and
+  limitations archived); 22-page PDF; two 16-slide decks (overview with a thank-you
+  slide, and a technical companion) dated 05 December 2026.
+- CI #26 and Deploy #21 were green at the end of the session.
 
 ## Deploying
 
