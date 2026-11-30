@@ -111,7 +111,7 @@ body {
   gap: 9px;
   margin: 0 0 7px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -128,7 +128,7 @@ body {
 
 h2 {
   margin: 0 0 6px;
-  font-size: 30px;
+  font-size: 34px;
   line-height: 1.12;
   font-weight: 650;
   letter-spacing: -0.02em;
@@ -137,7 +137,7 @@ h2 {
 .sub {
   margin: 0;
   max-width: 1020px;
-  font-size: 13.5px;
+  font-size: 15.5px;
   line-height: 1.45;
   color: var(--muted);
 }
@@ -154,7 +154,7 @@ h2 {
   justify-content: space-between;
   gap: 18px;
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 9.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--dim);
@@ -188,7 +188,7 @@ h2 {
 }
 .cover h1 {
   margin: 0;
-  font-size: 58px;
+  font-size: 62px;
   line-height: 1.02;
   letter-spacing: -0.03em;
   font-weight: 680;
@@ -196,7 +196,7 @@ h2 {
 .cover .cover-sub {
   margin: 18px 0 0;
   max-width: 820px;
-  font-size: 19px;
+  font-size: 21px;
   line-height: 1.45;
   color: #b9c5d4;
 }
@@ -212,9 +212,9 @@ h2 {
   border-top: 1px solid var(--line);
   padding-top: 14px;
 }
-.cover .cover-meta p { margin: 0; font-size: 11px; line-height: 1.6; color: var(--muted); }
+.cover .cover-meta p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
 .cover .cover-meta strong { color: var(--text); font-weight: 600; }
-.cover .links { font-size: 10px; color: var(--dim); }
+.cover .links { font-size: 11px; color: var(--dim); }
 
 /* Layout helpers */
 .grid { display: grid; gap: 14px; }
@@ -232,13 +232,13 @@ h2 {
 }
 .panel h3 {
   margin: 0 0 8px;
-  font-size: 11px;
+  font-size: 12.5px;
   font-family: var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.panel p { margin: 0; font-size: 11.5px; line-height: 1.5; color: #c4d0de; }
+.panel p { margin: 0; font-size: 13px; line-height: 1.5; color: #c4d0de; }
 .panel p + p { margin-top: 7px; }
 
 .stat {
@@ -251,25 +251,25 @@ h2 {
 .stat .label {
   margin: 0;
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
 .stat .value {
   margin: 6px 0 0;
-  font-size: 26px;
+  font-size: 31px;
   line-height: 1;
   font-weight: 680;
   font-variant-numeric: tabular-nums;
 }
-.stat .hint { margin: 5px 0 0; font-size: 8.5px; color: var(--dim); }
+.stat .hint { margin: 5px 0 0; font-size: 10px; color: var(--dim); }
 
-.lede { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.lede { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
 .mono { font-family: var(--mono); font-size: 0.92em; }
 
 ul.tight { margin: 0; padding-left: 16px; }
-ul.tight li { margin: 6px 0; font-size: 11.5px; line-height: 1.45; color: #c4d0de; }
+ul.tight li { margin: 6px 0; font-size: 13px; line-height: 1.45; color: #c4d0de; }
 ul.tight li strong { color: var(--text); }
 
 .chip {
@@ -277,7 +277,7 @@ ul.tight li strong { color: var(--text); }
   padding: 3px 7px;
   border-radius: 5px;
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -287,12 +287,12 @@ ul.tight li strong { color: var(--text); }
 .chip.bad { color: #f2a29c; background: rgba(179, 38, 30, 0.2); }
 .chip.neutral { color: #c4d0de; background: rgba(139, 155, 180, 0.16); }
 
-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
 th {
   text-align: left;
   padding: 6px 8px;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 9.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -305,7 +305,7 @@ tr:last-child td { border-bottom: 0; }
 
 .figure { margin: 0; }
 .figure img { display: block; width: 100%; border-radius: 10px; border: 1px solid var(--line); }
-.figure figcaption { margin-top: 6px; font-size: 9px; line-height: 1.4; color: var(--dim); }
+.figure figcaption { margin-top: 6px; font-size: 10.5px; line-height: 1.4; color: var(--dim); }
 
 .shot {
   display: block;
@@ -343,7 +343,7 @@ tr:last-child td { border-bottom: 0; }
   border-radius: 0 8px 8px 0;
   background: rgba(57, 208, 255, 0.06);
   padding: 10px 13px;
-  font-size: 10.5px;
+  font-size: 12.2px;
   line-height: 1.5;
   color: #c4d0de;
 }
@@ -364,14 +364,14 @@ tr:last-child td { border-bottom: 0; }
 .flow .node h4 {
   margin: 0;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.flow .node strong { display: block; margin: 5px 0 0; font-size: 12px; color: var(--text); }
-.flow .node p { margin: 4px 0 0; font-size: 9.5px; line-height: 1.4; color: var(--muted); }
-.flow .arrow { display: flex; align-items: center; color: var(--accent); font-size: 20px; }
+.flow .node strong { display: block; margin: 5px 0 0; font-size: 14px; color: var(--text); }
+.flow .node p { margin: 4px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+.flow .arrow { display: flex; align-items: center; color: var(--accent); font-size: 24px; }
 """
 
 
@@ -471,7 +471,7 @@ def stat(label: str, value: str, hint: str) -> str:
 
 
 def build(data: dict) -> str:
-    total = 18
+    total = 15
     summary = data["summary"]
     counts = data["counts"]
     history = data["history"]
@@ -497,7 +497,7 @@ def build(data: dict) -> str:
 <section class="slide cover">
   <div class="cover-logo">{logo_svg()}</div>
   <div class="cover-body">
-    <p class="cover-kicker">Technical report · {data['generated']}</p>
+    <p class="cover-kicker">Technical report · 05 December 2026</p>
     <h1>London Digital Twin</h1>
     <p class="cover-sub">Architecture, data pipeline and operational assurance for a
     metro and rail digital twin built on Transport for London open data.</p>
@@ -517,7 +517,7 @@ def build(data: dict) -> str:
     <div style="text-align:right">
       <p><strong>20 lines · 509 stations</strong></p>
       <p>{int_text(counts['footfall_rows'])} footfall records</p>
-      <p class="links">November 2026</p>
+      <p class="links">05 December 2026</p>
     </div>
   </div>
 </section>""")
@@ -765,7 +765,7 @@ def build(data: dict) -> str:
             "The map is the primary surface",
             "Line, station, disruption and history panels share one selection model; the filter panel and the detail panel never hide the network.",
             f"""
-      <img class="shot" src="../figuras/telas/cco.png" alt="Control room" style="height:410px; object-fit:cover; object-position:top" />
+      <img class="shot" src="../figuras/telas/cco.png" alt="Control room" style="height:396px; object-fit:cover; object-position:top" />
       <p class="lede" style="margin-top:8px">Live control room with the operational summary and filter panel; the exact snapshot counts are on the next slide.</p>""",
         )
     )
@@ -855,7 +855,7 @@ def build(data: dict) -> str:
         {stat('Annual 2025', compact(annual.get('total'), 2), f"{int_text(annual.get('stationCount'))} stations")}
       </div>
       <figure class="figure" style="margin-top:14px">
-        <img src="../figuras/fig-footfall-dark.png" alt="Footfall" style="height:330px; object-fit:contain" />
+        <img src="../figuras/fig-footfall-dark.png" alt="Footfall" style="height:312px; object-fit:contain" />
         <figcaption>Daily entries and exits. The weekly pattern is visible; this is not live occupancy.</figcaption>
       </figure>""",
         )
@@ -950,96 +950,6 @@ def build(data: dict) -> str:
       </div>""",
         )
     )
-
-    # 16 — Findings
-    slides.append(
-        slide(
-            16,
-            total,
-            "15 · Findings",
-            "Three strengths and three risks",
-            "Each finding is tied to the evidence that produced it; configuration observations are labelled as such.",
-            f"""
-      <div class="grid g2">
-        <div class="find-col strength">
-          <h3>Strengths</h3>
-          <div class="find"><p class="find-title">Complete network inventory</p><p class="find-body">{int_text(summary.get('linesTotal'))} lines and {int_text(summary.get('stationsTotal'))} stations, with {int_text(counts.get('line_stations'))} links and {int_text(counts.get('line_paths'))} geometries.</p><p class="find-evidence">Counts from the RLS-public tables.</p></div>
-          <div class="find"><p class="find-title">Freshness is measurable</p><p class="find-body">Status age {int_text(meta.get('ageSeconds'))} s; {int_text(history['coverage'].get('buckets'))} hourly buckets and {int_text(history['coverage'].get('samples'))} samples in 24 h.</p><p class="find-evidence">api.meta.ageSeconds and /dashboard/history.</p></div>
-          <div class="find"><p class="find-title">Clean ingestion health</p><p class="find-body">{source_summary.get('ok', 0)}/{len(sources)} sources ok, {source_summary.get('error', 0)} errors; recent jobs succeeded.</p><p class="find-evidence">/data-health at {data['generated']}.</p></div>
-        </div>
-        <div class="find-col risk">
-          <h3>Risks</h3>
-          <div class="find"><p class="find-title">Step-free access is not evidenced</p><p class="find-body">{int_text(access.get('stepFreeKnown'))} of {int_text(access.get('totalStations'))} stations have a confirmed value.</p><p class="find-evidence">/analytics/network accessibility block.</p></div>
-          <div class="find"><p class="find-title">Historical data sits next to live status</p><p class="find-body">Four datasets are from 2017; footfall ends {footfall.get('latestDate')}, {int_text(footfall_lag)} days before this report.</p><p class="find-evidence">Dataset inventory and footfall metadata.</p></div>
-          <div class="find"><p class="find-title">Registration does not verify email</p><p class="find-body">Email confirmation is disabled (mailer_autoconfirm, no SMTP).</p><p class="find-evidence">Configuration review, not an API response.</p></div>
-        </div>
-      </div>""",
-        )
-    )
-
-    # 17 — Recommendations
-    slides.append(
-        slide(
-            17,
-            total,
-            "16 · Recommendations",
-            "Six actions before treating this as a product",
-            "The platform is deployable and auditable; these actions remove the remaining demo and data-quality assumptions.",
-            """
-      <div class="grid g2">
-        <div class="panel">
-          <h3>Data</h3>
-          <ul class="tight">
-            <li><strong>Publish dataset vintage as a field</strong> in the API and show it next to every historical chart.</li>
-            <li><strong>Source step-free data or exclude it</strong>; never derive it from lifts.</li>
-            <li><strong>Add a sync-age alert</strong> when a job fails or the status age exceeds a threshold.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Product and operations</h3>
-          <ul class="tight">
-            <li><strong>Configure SMTP</strong> and re-enable email confirmation.</li>
-            <li><strong>Register a TfL application key</strong> to leave the anonymous rate limit.</li>
-            <li><strong>Rotate the Supabase token and database password</strong> and keep the service role server-side.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="callout warn" style="margin-top:16px">
-        <strong>Deployment note:</strong> the frontend and the API deploy independently; a frontend
-        push does not redeploy the Edge Function, and a function deploy does not publish the frontend.
-      </div>""",
-        )
-    )
-
-    # 18 — Closing
-    slides.append(f"""
-<section class="slide cover">
-  <div class="cover-logo">{logo_svg()}</div>
-  <div class="cover-body">
-    <p class="cover-kicker">Independent audit · November 2026</p>
-    <h1>London Digital Twin</h1>
-    <p class="cover-sub">Read-only, timestamped, reproducible. The report and this deck are
-    generated from the same data snapshot.</p>
-  </div>
-  <div class="cover-meta">
-    <div>
-      <p><strong>Andrey Moura Gouvêa</strong> · RA 270072</p>
-      <p><strong>Vitor Nogueira de Toledo</strong> · RA 255661</p>
-      <p class="links"><a href="https://www.linkedin.com/in/andrey-gouv%C3%AAa-192b65336/">linkedin.com/in/andrey-gouvêa-192b65336</a></p>
-      <p class="links"><a href="https://www.linkedin.com/in/vitor-nogueira-df/">linkedin.com/in/vitor-nogueira-df</a></p>
-    </div>
-    <div>
-      <p><strong>Vidrey's Report — Railway Audits</strong></p>
-      <p>Not affiliated with Transport for London</p>
-      <p class="links">TfL data under OGL v3.0 · ONS under OGL v3.0 · OSM under ODbL</p>
-    </div>
-    <div style="text-align:right">
-      <p><strong>London Subway</strong></p>
-      <p>Technical report and presentation</p>
-      <p class="links">30 November 2026</p>
-    </div>
-  </div>
-</section>""")
 
     fonts = load_fonts_css()
     html = f"""<!doctype html>

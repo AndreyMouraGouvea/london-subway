@@ -8,7 +8,7 @@ layout.
 
 ```text
 docs/technical-report/relatorio-tecnico.pdf                     23 pages, A4
-docs/technical-report/apresentacao/vidreys-report_london-digital-twin.pdf   18 slides, 1280×720
+docs/technical-report/apresentacao/vidreys-report_london-digital-twin.pdf   15 slides, 1280×720
 docs/technical-report/assets/vidrey-logo-dark.svg               slides
 docs/technical-report/assets/vidrey-logo-light.svg              report
 docs/technical-report/assets/vidrey-logo-light.pdf              LaTeX cover
@@ -87,9 +87,9 @@ table agree even if the upstream summary changes mid-snapshot.
 then prints with Edge (`--print-to-pdf`, `@page 1280px 720px`). It runs a Playwright (Edge channel)
 audit that fails if any `.slide` has `scrollHeight > clientHeight`.
 
-The 18 slides: cover, executive summary, architecture, sources, freshness, data model, API,
-control room, status, history, demand, footfall, capacity/vintage, resilience, health, findings,
-recommendations, closing.
+The 15 slides: cover, executive summary, architecture, sources, freshness, data model, API,
+control room, status, history, demand, footfall, capacity/vintage, resilience, health. The deck
+is dated 05 December 2026; the data snapshot remains the one in `dados/resumo.json`.
 
 ## Pitfalls
 
