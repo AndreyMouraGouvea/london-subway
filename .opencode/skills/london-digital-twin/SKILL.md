@@ -22,8 +22,9 @@ never calls TfL directly.
   Supabase Cron. See `references/deployment.md`.
 - **Delivered:** Phase 0–6 — ingestion/history/realtime, CCO map, analytics,
   RODS, auth, favorites, personalized alerts, read-only admin, printable PDF with
-  network and principal-line maps, ONS boroughs, and the 16-slide Vidrey's Report
-  briefing. See `references/briefing.md`.
+  network and principal-line maps, ONS boroughs, the 16-slide Vidrey's Report
+  briefing, and the LaTeX technical report + 18-slide presentation. See
+  `references/briefing.md` and `references/technical-report.md`.
 - **Deferred / no source:** PTAL, travel times/frequencies, and the 3 tram stops
   omitted by TfL's Regular sequence. Do not invent them.
 - Preserve the Phase 4 acceptance criteria when changing the project: a new
@@ -51,6 +52,8 @@ never calls TfL directly.
     Supabase Cron, credential hygiene and validated production counts.
 12. `references/briefing.md` — Vidrey's Report deck: brand tokens, generator,
     data collection and verification.
+13. `references/technical-report.md` — LaTeX technical report, logo assets,
+    generated figures/tables and the 18-slide site-layout presentation.
 
 ## Non-negotiable data rules
 
@@ -162,6 +165,9 @@ Or run `scripts/sync-local.ps1`.
   database password were shared in chat during setup and still need rotating.
 - Client-facing briefing: `npm run briefing` builds the Vidrey's Report deck and
   exports `/report`. See `references/briefing.md`.
+- Technical report and presentation: `python docs/technical-report/gerar_relatorio.py`
+  and `python docs/technical-report/apresentacao/gerar_apresentacao.py`. See
+  `references/technical-report.md`.
 
 ## Current data shape (Phase 2 validated)
 

@@ -1,0 +1,61 @@
+\section{System architecture}
+\label{sec:architecture}
+
+\subsection{Monorepo layout}
+
+The platform is an npm-workspace monorepo. The frontend (\texttt{apps/web}) is a React application
+built with Vite and TypeScript. The API (\texttt{supabase/functions/api}) is a Supabase Edge
+Function written in Deno and Hono. Shared contracts live in \texttt{packages/shared}, while the
+runtime-agnostic API implementation lives in \texttt{packages/api-core}, which is bundled into the
+Edge Function by \texttt{scripts/build-edge.mjs}. Ingestion scripts run outside the request path
+and write to Postgres through the service role.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig-arquitetura.pdf}
+  \caption{Logical architecture. TfL sources are ingested by scheduled jobs into Postgres/PostGIS;
+  the Edge API exposes a read-only contract; the frontend consumes only that API and subscribes to
+  Supabase Realtime.}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{Request path}
+
+A browser request follows a deliberately short path. The frontend calls the Edge Function under
+\texttt{/functions/v1/api} on the Supabase project. The Edge Function resolves the route
+in Hono, validates the origin against the CORS allowlist, consults the in-memory/Supabase cache and
+either serves a cached envelope or queries Postgres. The response always contains three members:
+\texttt{data}, \texttt{meta} and, on failure, \texttt{error}. The frontend stores the envelope in
+TanStack Query and never rewrites the timestamps.
+
+The API is read-only. There are no public inserts, updates or deletes. The browser receives only
+the Supabase anon key; the service role never leaves the server-side ingestion environment. This
+decision is structural, not cosmetic: it prevents a compromised frontend from becoming a write
+channel into the operational database.
+
+\subsection{Deployment boundaries}
+
+The two halves of the system deploy independently. The frontend is a static build published to
+GitHub Pages under \texttt{/london-subway/}; deep links are served through a \texttt{404.html}
+copy of the entry point. The API is a Supabase Edge Function deployed to the \texttt{eu-west-2}
+region. A frontend push does not redeploy the function, and a function deploy does not publish the
+frontend; both steps are required for a full release.
+
+This separation has an operational consequence that is often missed: a frontend release can be
+live while the API still serves the previous build, and vice versa. The deployment workflow
+therefore treats the two artifacts as separate releases with their own validation.
+
+\subsection{Design decisions}
+
+\begin{itemize}
+  \item \textbf{API-only frontend.} The browser never talks to TfL directly. This keeps the rate
+        limit, the normalisation rules and the metadata contract under one owner.
+  \item \textbf{Metadata on every response.} \texttt{fetchedAt}, \texttt{cachedAt},
+        \texttt{ageSeconds}, \texttt{isStale} and the source state are part of the payload, not a
+        debugging add-on.
+  \item \textbf{Service-role isolation.} Ingestion writes with the service role; the API reads with
+        the anon role under row-level security.
+  \item \textbf{Static frontend, serverless API.} The system has no always-on application server,
+        which keeps cost and operational surface low at the price of cold starts and provider
+        quotas \citep{supabase_docs,react_docs,maplibre_docs}.
+\end{itemize}

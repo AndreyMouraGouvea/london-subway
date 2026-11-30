@@ -1,0 +1,33 @@
+\section{Validation and quality assurance}
+\label{sec:validation}
+
+The platform is validated at three levels. The unit and contract suite covers the API router,
+cache behaviour, metadata, CORS and the shared formatters; the current suite has \TestsTotal{}
+passing tests. The static gates cover TypeScript, ESLint, Prettier and the production build. The
+runtime gates cover the live API, the CORS allowlist, the Edge Function and the exported PDFs.
+
+\begin{table}[H]
+  \centering
+  \caption{Quality gates applied to the release}
+  \label{tab:quality}
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Gate & Command / check & Result \\
+    \midrule
+    TypeScript & \texttt{npm run typecheck} & pass \\
+    Lint & \texttt{npm run lint} & pass \\
+    Unit and contract tests & \texttt{npm test} (\TestsTotal{} tests) & pass \\
+    Formatting & \texttt{npx prettier --check .} & pass \\
+    Production build & \texttt{npm run build} & pass \\
+    API health & \texttt{/health} with database check & ok \\
+    CORS & allowed origin 200, disallowed origin 403 & pass \\
+    PDF export & \texttt{Page.printToPDF}, 18 slides + 24-page report & pass \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The data pipeline that produces this report is reproducible: \texttt{gerar\_relatorio.py} fetches
+the public API and the RLS-public counts, writes the figures and tables and records the generation
+timestamp. The report and the slide deck consume the same \texttt{resumo.json}, so a number cannot
+silently diverge between the two artifacts.

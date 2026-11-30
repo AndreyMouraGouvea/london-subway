@@ -1,0 +1,47 @@
+\section{Limitations and recommendations}
+\label{sec:limitations}
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item \textbf{Step-free access is not evidenced.} \StepFreeKnown{} of \StationsTotal{} stations
+        have a confirmed value. Lifts are not a substitute; the platform must not infer access.
+  \item \textbf{Historical datasets are old.} Link flows, train loadings, RODS and crowding
+        profiles describe 2017. They are useful for capacity and resilience analysis, not for
+        current occupancy.
+  \item \textbf{Footfall is published with a lag.} The latest date is \FootfallLatest, \FootfallLagDays{}
+        days before this report. This is a property of the source, not a sync failure.
+  \item \textbf{PTAL is absent.} No validated PTAL layer is available, and the platform does not
+        invent one.
+  \item \textbf{Authentication is in demo mode.} Email confirmation is disabled without SMTP.
+  \item \textbf{The TfL anonymous rate limit applies.} An application key is recommended for
+        production use.
+  \item \textbf{There is no uptime SLA.} The Free plan and the serverless runtime are suitable for
+        a demonstration and for internal use, not for a contractual 24/7 service.
+  \item \textbf{Operational credentials need rotation.} The Supabase access token and the database
+        password were shared during setup.
+\end{itemize}
+
+\subsection{Recommendations}
+
+\begin{enumerate}
+  \item Publish dataset vintage as a first-class field in the API and show it next to every
+        historical chart and badge.
+  \item Source step-free data or mark accessibility as unavailable; do not derive it from lifts.
+  \item Configure SMTP, re-enable email confirmation and remove the demo assumption before opening
+        registration.
+  \item Register a TfL application key and monitor the upstream rate-limit headers.
+  \item Rotate the Supabase access token and the database password, and keep the service role out
+        of every client bundle.
+  \item Add an alert when a sync job fails or when the status age exceeds a defined threshold.
+  \item Keep the report and the deck generated from the same data snapshot; the current pipeline
+        already does this and should remain the rule.
+\end{enumerate}
+
+\section*{Acknowledgements}
+\addcontentsline{toc}{section}{Acknowledgements}
+
+The platform is built on open data published by Transport for London, the Office for National
+Statistics and OpenStreetMap contributors. The report was prepared by Vidrey's Report --- Railway
+Audits as an independent technical review. It is not affiliated with, endorsed or sponsored by
+Transport for London.

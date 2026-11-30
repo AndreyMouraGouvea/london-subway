@@ -1,0 +1,95 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Operating snapshot}
+
+At \GeneratedAt, the status snapshot was \AgeSeconds{} seconds old and the source state was
+\texttt{\SourceState}. The network had \LinesTotal{} lines: \NormalLines{} in good service,
+\AttentionLines{} under attention, \SevereLines{} with severe disruption and \ClosureLines{} closed.
+There were \ActiveAlerts{} active alerts affecting \StationsAffected{} stations.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig-estado.pdf}
+  \caption{Current distribution of line status. The stacked bar sums to the \LinesTotal{} lines
+  tracked by the snapshot.}
+  \label{fig:status}
+\end{figure}
+
+\input{tabelas/tab-linhas}
+
+\subsection{Twenty-four-hour history}
+
+The history covers \HistoryBuckets{} hourly buckets and \HistorySamples{} samples from
+\HistoryFirst{} to \HistoryLast. The overnight closure band is visible as a contiguous block in
+which all lines are classified as closed; this is the scheduled service pattern, not a data
+failure. The disruption rate over the window is highest on the lines with the most persistent
+minor delays.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig-historico.pdf}
+  \caption{Hourly status composition over the last 24 hours. The overnight block reflects the
+  service pattern; the daytime bands show the mix of good service, attention and severe
+  disruption.}
+  \label{fig:history}
+\end{figure}
+
+\subsection{Demand}
+
+In \BoardingsYear{}, the lines with data carried \BoardingsTotal{} annualised boardings across
+\BoardingsLines{} lines. The largest lines are Northern, Elizabeth, Victoria, District, Jubilee and
+Central. The ranking is stable with the published NUMBAT series, but it is an annual estimate, not
+a real-time measurement.
+
+\input{tabelas/tab-boardings}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig-boardings.pdf}
+  \caption{Principal lines by \BoardingsYear{} boardings. Values are annualised NUMBAT estimates.}
+  \label{fig:boardings}
+\end{figure}
+
+The footfall window runs from \FootfallFirst{} to \FootfallLatest{}, with \FootfallStations{}
+stations reporting data. It totals \FootfallEntries{} entries and \FootfallExits{} exits. The
+latest observation is \FootfallLagDays{} days before this report, which is expected for a
+published daily dataset and is shown in the interface.
+
+\input{tabelas/tab-footfall}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig-footfall.pdf}
+  \caption{Daily entries and exits in the 30-day footfall window. The weekly pattern is visible;
+  the dataset is historical and ends before the report date.}
+  \label{fig:footfall}
+\end{figure}
+
+\subsection{Topology and accessibility}
+
+The graph has \GraphLinks{} undirected links, \TransferLinks{} transfer links, \Components{}
+components, a largest component of \LargestComponent{} stations and \IsolatedStations{} isolated
+stations. The accessibility block reports \Lifts{} stations with lifts, \Toilets{} with toilets,
+\Wifi{} with WiFi, \Interchanges{} interchanges and \MissingZone{} stations without a zone. The
+critical finding is that \StepFreeKnown{} of \StationsTotal{} stations have a confirmed step-free
+value: the platform must not infer step-free access from the presence of lifts.
+
+Table~\ref{tab:critical} lists the stations with the highest graph degree and the articulation
+flag; Table~\ref{tab:impact} ranks the lines by the number of stations that would fall outside the
+largest component if the line were removed. These are structural indicators. A station with degree
+five is a major interchange, not necessarily a station with the highest footfall; the two metrics
+answer different questions and should not be conflated.
+
+\input{tabelas/tab-criticas}
+\input{tabelas/tab-impacto}
+
+\subsection{Data health}
+
+Of the \SourcesTotal{} registered sources, \SourcesOk{} are ok, \SourcesNotSynced{} are not yet
+synced and \SourcesError{} report an error. The recent sync jobs all completed successfully and
+the retention policy is active (90 days for status snapshots, 30 days for sync jobs, 24 hours for
+arrivals and 48 hours for stale cache). The health endpoint is the operational source of truth for
+this section; it is not a static configuration page.
+
+\input{tabelas/tab-jobs}

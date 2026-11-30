@@ -1,0 +1,60 @@
+\section{Introduction}
+
+London's metro and rail network is one of the most intensively used in Europe. It combines
+underground, overground, light rail, tram and Elizabeth line services in a single fare and
+operations ecosystem. For an operator or an auditor, the difficulty is not the absence of data:
+Transport for London (TfL) publishes line status, disruptions, arrival predictions, station
+footfall, annual counts, crowding profiles and network demand estimates. The difficulty is that
+these sources arrive at different cadences, have different semantics and are frequently presented
+without the metadata needed to judge whether a figure is live, derived, historical or simply
+unavailable.
+
+The London Digital Twin addresses that gap. It is an operational digital twin of the London
+metro--rail network built entirely on open TfL data \citep{tfl_unified,tfl_open_data}. The map is
+the primary surface, but the product is the data contract behind it: every response carries a
+timestamp, a source state, a cache age and a quality classification. The frontend never calls TfL
+directly; it consumes a single normalised API that can be audited, cached and reproduced.
+
+\subsection{Objectives}
+
+This report documents the platform as deployed in November 2026. It has four objectives:
+
+\begin{enumerate}
+  \item describe the architecture, the data model and the public API, including the guarantees
+        that make the twin auditable;
+  \item quantify what is stored and how fresh it is, using the production instance rather than a
+        specification;
+  \item evaluate the analytical layer (footfall, annual demand, boardings, crowding, RODS and
+        network topology) and its limits;
+  \item record the operational, security and data-quality findings that follow from a read-only
+        review of the live system.
+\end{enumerate}
+
+\subsection{Scope}
+
+The report covers the network inventory (all lines and stations returned by the API), the live
+status and disruption feed, the hourly history, the six published datasets stored in PostGIS, the
+analytics endpoints and the deployment pipeline. It does not audit TfL's source values against
+ground truth, and it does not cover fares, ticketing, revenue, real-time occupancy or PTAL. Those
+exclusions are deliberate: the platform does not publish those metrics, and this report does not
+estimate them.
+
+\subsection{What the twin contains}
+
+At the time of generation, the API returns \LinesTotal{} lines, \StationsTotal{} stations,
+\LineStations{} line--station links and \LinePaths{} line geometries. The database stores
+\DatasetRows{} records across six published datasets, \StatusSnapshots{} line-status snapshots and
+\DisruptionRows{} disruption records. The operational snapshot records \NormalLines{} lines in good
+service, \AttentionLines{} under attention, \SevereLines{} with severe disruption and
+\ClosureLines{} closed, with \ActiveAlerts{} active alerts affecting \StationsAffected{} stations.
+
+\subsection{Report structure}
+
+Section~\ref{sec:architecture} describes the architecture and the request path. Section~\ref{sec:sources}
+covers data sources and ingestion. Section~\ref{sec:model} documents the schema, security model and
+retention rules. Section~\ref{sec:api} describes the API contract. Section~\ref{sec:frontend}
+covers the control-room interface. Section~\ref{sec:analytics} presents the analytical methods.
+Section~\ref{sec:results} reports coverage and operational results.
+Sections~\ref{sec:security} and~\ref{sec:operations} cover security and operations;
+Section~\ref{sec:validation} records the quality gates; Section~\ref{sec:limitations} closes with
+limitations and recommendations.

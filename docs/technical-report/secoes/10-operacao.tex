@@ -1,0 +1,57 @@
+\section{Operations and deployment}
+\label{sec:operations}
+
+\subsection{Release path}
+
+The frontend is built by GitHub Actions with \texttt{VITE\_BASE\_PATH=/london-subway/} and
+published to GitHub Pages. The workflow copies \texttt{index.html} to \texttt{404.html} so that
+deep links resolve inside the SPA. The API is deployed separately with the Supabase CLI:
+\texttt{npm run supabase:deploy -- --no-verify-jwt}. The function bundle is built from
+\texttt{packages/api-core} and \texttt{packages/shared} before deployment.
+
+\subsection{Scheduling and retention}
+
+\texttt{pg\_cron} runs the status sync every two minutes, disruptions every five minutes, the
+reference refresh at 03:15 and cleanup at 03:45. Each run writes a job record. Retention is
+enforced by the cleanup job and by the partition strategy: 90 days of status snapshots, 30 days of
+sync jobs, 24 hours of arrival predictions and 48 hours of stale cache.
+
+\subsection{Observability}
+
+The public health endpoint reports the database check, the cache check, the TfL check and the last
+job status. The dashboard shows the same information, and the interface exposes the data age and
+the source state on every panel. There is no manual sync button by design: the UI invalidates
+queries, while ingestion remains a scheduled server-side responsibility.
+
+\subsection{Cost and availability}
+
+The deployment uses the Supabase Free plan and GitHub Pages. That choice keeps the marginal cost
+near zero but provides no uptime SLA and exposes the project to provider quotas, cold starts and
+plan limits. The API is read-only and cacheable, which keeps the request volume low; the realtime
+channel is the only persistent connection.
+
+\subsection{Runbook}
+
+\paragraph{Release.} Run the quality gates, push to \texttt{main} and wait for the Pages workflow
+to finish. For a backend change, also run the Edge Function deploy and verify \texttt{/health}
+immediately afterwards. The two releases are independent; do not assume that publishing the
+frontend also publishes the API.
+
+\paragraph{Verification.} Check the published bundle hash, open the CCO and the dashboard in a
+fresh private window and confirm that the API badge is green, the line count is 20 and the
+stations total is 509. For a report release, export the PDF and confirm that the map figures are
+present and that the line table has 20 rows.
+
+\paragraph{Rollback.} The frontend is a static artifact: revert the commit or re-run the previous
+workflow. The API can be rolled back from the Supabase dashboard to the previous function version.
+The database migrations are additive; do not roll them back without a backup, because the
+historical tables are append-only and the partitions are retained.
+
+\paragraph{Incident triage.} If the UI shows \emph{API offline}, check the CORS origin first, then
+the function health, then the database check. If the data is stale but the API is healthy, inspect
+the latest sync job and the \texttt{pg\_cron} schedule. If a map is empty, check that
+\texttt{/network} returns paths; the map does not fall back to tiles.
+
+\paragraph{Credential rotation.} Rotate the Supabase access token and the database password from
+the dashboard, re-link the local CLI and redeploy the function if its environment changed. Update
+the local \texttt{.env.local} only; never commit it.

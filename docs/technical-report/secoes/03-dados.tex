@@ -1,0 +1,46 @@
+\section{Data sources and ingestion}
+\label{sec:sources}
+
+\subsection{TfL sources}
+
+The twin consumes the TfL Unified API for live status, disruptions and arrival predictions, and TfL
+Open Data for historical datasets. The main feed used by the control room is the line status
+endpoint, which returns a severity level, a description, a reason and validity windows for every
+line. The disruptions endpoint adds category, affected stops and validity periods. The arrival
+endpoint is used for station-level predictions and is deliberately short-lived.
+
+Historical datasets are ingested in batch. They include daily station footfall for 2025--2026,
+annual station entries and exits for 2025, NUMBAT annualised boardings, 2017 station link flows,
+2017 train loadings and the 2017 RODS profiles. Borough boundaries come from the Office for
+National Statistics; mapping tiles come from OpenFreeMap/OpenStreetMap.
+
+\subsection{Ingestion jobs}
+
+Ingestion is scheduled with \texttt{pg\_cron}. The status feed runs every two minutes, disruptions
+every five minutes, the reference refresh at 03:15 and cleanup at 03:45. Each run writes a record
+to the sync-jobs table with a status, duration and the number of records read and upserted. The job
+log is part of the public health endpoint, which means the freshness of the twin can be checked
+without database access.
+
+The jobs are idempotent. Status snapshots are keyed by a snapshot key; disruptions are upserted by
+their TfL identifier; historical datasets are unique on station, dataset, granularity and date (or
+profile key). A re-run therefore repairs gaps rather than duplicating rows.
+
+\subsection{Quality classification}
+
+Not every value has the same epistemic status. The platform classifies data as \emph{reported}
+(what TfL says), \emph{derived} (computed from reported values, such as station status from line
+status), \emph{historical} (a published past observation), \emph{scenario} (a topological
+simulation) or \emph{unknown}. This classification is visible in the API metadata and in the
+interface, and it is the reason the twin does not present a 2017 crowding profile as if it were a
+live occupancy figure.
+
+\subsection{Licences and attribution}
+
+TfL data is published under the Open Government Licence v3.0 \citep{ogl}. ONS boundaries are
+published under the same licence \citep{ons_boundaries}. OpenStreetMap data is published under the
+ODbL \citep{osm}. The platform reproduces the attribution in the interface, the report and the
+exported PDF; the full source list is generated from the \texttt{data\_sources} table in
+Table~\ref{tab:sources}.
+
+\input{tabelas/tab-fontes}

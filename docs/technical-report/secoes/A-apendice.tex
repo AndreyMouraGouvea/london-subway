@@ -1,0 +1,132 @@
+\section{Dataset definitions}
+
+The platform stores six published datasets. They differ in granularity, vintage and intended use;
+the API exposes the definition with each response so that a consumer cannot confuse a historical
+profile with a live measurement.
+
+\begin{table}[H]
+  \centering
+  \caption{Dataset definitions and intended use}
+  \label{tab:dataset-notes}
+  \small
+  \begin{tabular}{@{}p{3.2cm}p{2.4cm}p{3.2cm}p{5.6cm}@{}}
+    \toprule
+    Dataset & Granularity & Vintage & Definition and use \\
+    \midrule
+    Footfall 2025--2026 & Daily, per station & to October 2026 &
+    Published daily entries and exits. Used for mobility context and station ranking; not live
+    occupancy. \\
+    Annual station counts & Annual, per station & 2025 &
+    Annual entries and exits. Used for scale comparisons and annual demand context. \\
+    NUMBAT boardings & Annual, per line & 2016--2025 &
+    TfL annualised boardings by line. Used to rank lines and estimate demand concentration. \\
+    Station link flows & Interval, station pair & 2017 &
+    Passenger flows between station pairs. Used for capacity and crowding analysis. \\
+    Train loadings & Interval, line/direction & 2017 &
+    Passengers on board by line and direction. Used for capacity analysis. \\
+    RODS profiles & Interval, station & 2017 &
+    Boarders and alighters from the Rolling Origin and Destination Survey. Used for station
+    profiles. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Reproduction}
+
+The report is generated from the public production API and the RLS-public tables. No secret is
+required. The pipeline is:
+
+\begin{verbatim}
+# 1. Fetch data, counts, figures and tables
+python docs/technical-report/gerar_relatorio.py
+
+# 2. Compile the report
+cd docs/technical-report
+tectonic main.tex
+
+# 3. Generate the presentation
+python docs/technical-report/apresentacao/gerar_apresentacao.py
+\end{verbatim}
+
+\texttt{gerar\_relatorio.py} writes \texttt{dados/resumo.json}, the generated tables, the figures
+and the macro file consumed by \texttt{main.tex}. The slide generator reads the same
+\texttt{resumo.json}, which is the mechanism that keeps the two artifacts numerically consistent.
+
+\section{Key endpoints and expected shapes}
+
+The API is documented by example rather than by an OpenAPI schema. Every successful response has
+the same envelope; the most useful endpoints for an auditor are:
+
+\begin{itemize}
+  \item \texttt{/network/status}: summary counts plus one status object per line;
+  \item \texttt{/dashboard/history?hours=24}: hourly buckets with samples and band counts;
+  \item \texttt{/analytics/network}: graph summary, accessibility block, critical stations and
+        line-failure impact;
+  \item \texttt{/analytics/footfall/summary?days=30}: window totals, daily series and top stations;
+  \item \texttt{/analytics/boardings}: annual series per line and the latest-year ranking;
+  \item \texttt{/data-health}: registered sources, recent jobs and retention policy.
+\end{itemize}
+
+The metadata block is the audit trail: a figure without a timestamp is not accepted as evidence in
+this report.
+
+\section{Glossary}
+
+\begin{description}[leftmargin=3.2cm,style=nextline]
+  \item[Band] Normalised status class: good service, attention, severe, closure or no information.
+  \item[Envelope] The \texttt{data}/\texttt{meta}/\texttt{error} wrapper used by every endpoint.
+  \item[Footfall] Published daily entries and exits per station; historical, not live occupancy.
+  \item[NUMBAT] TfL annualised boardings by line, used for demand ranking.
+  \item[RODS] Rolling Origin and Destination Survey; 2017 station boarders/alighters profiles.
+  \item[Snapshot] A point-in-time capture of line status or network status.
+  \item[Stale] Cache age above the endpoint TTL; it does not necessarily mean the source is down.
+  \item[Step-free] A confirmed accessible route; lifts alone are not evidence of step-free access.
+\end{description}
+
+\section{Response examples}
+
+A successful envelope, abbreviated:
+
+\begin{verbatim}
+{
+  "data": {
+    "summary": {
+      "linesTotal": 20,
+      "stationsTotal": 509,
+      "normal": 15,
+      "attention": 1,
+      "severe": 4,
+      "closure": 0,
+      "disruptionsActive": 17,
+      "stationsAffected": 53
+    },
+    "lines": [ ... ]
+  },
+  "meta": {
+    "source": "cache",
+    "fetchedAt": "2026-11-30T18:18:03Z",
+    "ageSeconds": 82,
+    "isStale": true,
+    "dataSourceStatus": "stale",
+    "dataQuality": "reported",
+    "schemaVersion": "1.0"
+  }
+}
+\end{verbatim}
+
+A failure envelope, in this case a disallowed origin:
+
+\begin{verbatim}
+{
+  "data": null,
+  "meta": {
+    "dataSourceStatus": "unavailable",
+    "dataQuality": "unknown",
+    "schemaVersion": "1.0"
+  },
+  "error": {
+    "code": "origin_not_allowed",
+    "message": "Origin not allowed by CORS."
+  }
+}
+\end{verbatim}

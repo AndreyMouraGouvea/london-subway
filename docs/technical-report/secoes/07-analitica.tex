@@ -1,0 +1,63 @@
+\section{Analytics}
+\label{sec:analytics}
+
+\subsection{Footfall and annual counts}
+
+Daily footfall is aggregated over a configurable window. For a window $W$ and station $s$, the
+reported entries and exits are
+\[
+  E_s = \sum_{d \in W} \text{entries}_{s,d}, \qquad
+  X_s = \sum_{d \in W} \text{exits}_{s,d}.
+\]
+The summary returns the window totals, the number of stations with data, the daily series and the
+top stations by $E_s + X_s$. Annual counts use the same logic on the annual granularity; they are
+reported as entries and exits for the year, not as a daily rate. Neither dataset is a live
+occupancy signal, and the report labels the latest date explicitly.
+
+\subsection{Boardings}
+
+NUMBAT provides annualised boardings by line. For the latest available year $y$, the platform
+returns the per-line series and the total
+\[
+  B_y = \sum_{\ell} b_{\ell,y}.
+\]
+The metric is useful for ranking lines and for putting the network in context; it is not a
+passenger count for a specific day and it does not measure crowding.
+
+\subsection{Crowding and RODS}
+
+The crowding endpoints expose interval profiles. Link flows store passengers between station pairs
+at a given interval; train loadings store passengers on a line and direction; RODS stores
+boarders/alighters profiles derived from the 2017 rolling origin--destination survey
+\citep{tfl_crowding}. The per-station
+views return a profile name, the interval series and a total. All three are historical; the API
+marks them as such and the interface should not present them as a current load.
+
+\subsection{Network topology and scenarios}
+
+The graph is built from \texttt{line\_stations} edges, with transfer links inside interchanges
+added as zero-length connections. The analysis returns the number of undirected links, the number
+of transfer links, the connected components, the largest component, the isolated stations, the
+articulation points and a line-failure impact table. Removing line $\ell$ and recomputing the
+components gives the number of stations outside the largest component and the number of isolated
+stations. These are topological scenarios, not service forecasts.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig-impacto.pdf}
+  \caption{Topological impact of removing a line. District has the largest absolute effect in the
+  current graph; the metric counts stations outside the largest remaining component.}
+  \label{fig:impact}
+\end{figure}
+
+\subsection{Disruption persistence}
+
+The hourly series records, for each hour, how many lines were in each status band. For a line
+$\ell$, the disruption rate is
+\[
+  r_\ell = \frac{\#\{\text{buckets where } \ell \text{ is not in good service}\}}
+                 {\#\{\text{observed buckets}\}}.
+\]
+The rate measures persistence, not severity: a line with a long minor delay and a line with a
+short closure can have the same rate. The dashboard therefore shows both the rate and the current
+band.

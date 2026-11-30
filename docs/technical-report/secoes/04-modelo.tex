@@ -1,0 +1,61 @@
+\section{Data model and governance}
+\label{sec:model}
+
+\subsection{Core entities}
+
+The schema is intentionally narrow. \texttt{lines} and \texttt{stations} hold the canonical
+inventory. \texttt{line\_stations} is the many-to-many service relation and \texttt{line\_paths}
+holds the map geometry. Status history is stored per snapshot; disruptions preserve their affected
+stations; the traffic and crowding tables store daily, annual and interval profiles. The hourly
+aggregates and the dashboard history are served from two partitioned tables.
+
+\subsection{Integrity}
+
+The inventory is internally consistent at generation time: \LineStations{} line--station links
+reference \StationsTotal{} distinct stations and \LinesTotal{} lines, and the map has \LinePaths{}
+geometries. The graph analysis finds \GraphLinks{} undirected station pairs, \TransferLinks{}
+transfer links inside interchanges, \Components{} connected components, a largest component of
+\LargestComponent{} stations and \IsolatedStations{} isolated stations. These are computed from
+the stored edges, not hard-coded.
+
+\subsection{History and partitions}
+
+Hourly aggregates are stored in two partitioned tables (network status and line status), with
+partitions created on demand. Retention is explicit: status snapshots for 90 days, sync jobs for
+30 days, arrival predictions for 24 hours and stale cache for 48 hours. The partitions are not a
+performance trick alone; they make the retention policy enforceable without scanning the full
+history.
+
+\subsection{Security model}
+
+Row-level security is enabled on every public table. The data tables grant \texttt{SELECT} to
+\texttt{anon} and \texttt{authenticated}; there are no public write policies. The cache and
+rate-limit tables are closed. Profiles, favourites and alert subscriptions are scoped to
+\texttt{auth.uid() = user\_id}, and the profile trigger is security definer. The API itself reads
+through the service role on the server side and returns only the normalised projection; the browser
+never receives a database credential with write access.
+
+\subsection{Datasets and volumes}
+
+Table~\ref{tab:datasets} lists the six published datasets and their exact row counts at generation
+time. The total is \DatasetRows{} records. The footfall dataset dominates by volume; the annual
+counts are small but cover \AnnualStations{} stations. Four datasets describe 2017 conditions and
+are retained because they support crowding and resilience analysis, not because they are current.
+
+\input{tabelas/tab-datasets}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig-datasets.pdf}
+  \caption{Stored records by dataset, on a logarithmic scale. Footfall is the largest dataset;
+  the 2017 profiles are retained for capacity analysis and carry an explicit vintage.}
+  \label{fig:datasets}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig-rede.pdf}
+  \caption{Network geometry as stored: \LinesTotal{} lines, \StationsTotal{} stations and
+  \LinePaths{} geometries, projected to Web Mercator from the API response.}
+  \label{fig:network}
+\end{figure}

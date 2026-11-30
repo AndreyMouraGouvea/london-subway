@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" width="420" height="110" role="img" aria-label="Vidrey's Report — Railway Audits">
+  <rect x="1" y="18" width="72" height="72" rx="14" fill="#0A1523" stroke="#C9A227" stroke-width="1.5"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 34 L37 72 L54 34" stroke="#C9A227" stroke-width="5"/>
+    <path d="M27 34 L37 55 L47 34" stroke="#39D0FF" stroke-width="2.2"/>
+    <path d="M23 43 L30 43 M44 43 L51 43" stroke="#C9A227" stroke-width="1.6" opacity="0.75"/>
+    <path d="M28 54 L34 54 M40 54 L46 54" stroke="#39D0FF" stroke-width="1.4" opacity="0.85"/>
+  </g>
+  <circle cx="37" cy="72" r="2.4" fill="#C9A227"/>
+  <text x="92" y="51" font-family="Inter, 'Segoe UI', sans-serif" font-size="24" font-weight="700" letter-spacing="4.6" fill="#FFFFFF">VIDREY'S REPORT</text>
+  <line x1="94" y1="62" x2="176" y2="62" stroke="#C9A227" stroke-width="1" opacity="0.7"/>
+  <text x="94" y="78" font-family="Inter, 'Segoe UI', sans-serif" font-size="9.6" font-weight="600" letter-spacing="4.2" fill="#C9A227">RAILWAY AUDITS</text>
+</svg>

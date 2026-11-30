@@ -1,0 +1,67 @@
+\section{Frontend and control room}
+\label{sec:frontend}
+
+\subsection{Stack and layout}
+
+The frontend is React 18 with Vite, TypeScript, Tailwind and MapLibre GL JS. The layout follows a
+control-room pattern: a persistent navigation rail, a top bar with API and realtime state, a
+full-height map and floating panels. The typographic scale is rooted at 18 pixels so that the
+interface remains readable on large operational displays; the panel surfaces are translucent navy
+with thin borders and a cyan accent.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/telas/cco.png}
+  \caption{Control room at generation time: live map, operational summary, line status and the
+  filter panel. The exact snapshot counts are reported in Section~\ref{sec:results}.}
+  \label{fig:cco}
+\end{figure}
+
+\subsection{Interaction}
+
+Clicking a line highlights it and opens the line panel; shift-click or multi-select opens a
+comparison panel for up to three lines. Clicking a station opens the station panel with facilities,
+entrances, arrivals and disruptions. The filter panel controls modes, status bands, accessibility
+facilities and borough overlays, and the search box resolves stations and lines. Deep links
+(\texttt{?line=}, \texttt{?lines=}, \texttt{?station=}) reproduce a view for sharing and for the
+report.
+
+\subsection{Realtime and history}
+
+The app subscribes to a Supabase Realtime channel and invalidates the relevant queries when a new
+snapshot arrives. A 60-second polling interval is kept as a fallback, so a dropped websocket does
+not freeze the interface. The historical view is served by the hourly aggregates, not by the raw
+snapshot table; this keeps the dashboard responsive and the query cost bounded.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/telas/dashboard.png}
+  \caption{Operational dashboard: network distribution, hourly history, affected stations and the
+  data-freshness badge. The overnight closure band is a service pattern, not a data error.}
+  \label{fig:dashboard}
+\end{figure}
+
+\subsection{Accessibility and operational usability}
+
+The interface is designed for continuous use on a control-room display rather than for a
+marketing page. The root font size is 18 pixels and arbitrary pixel sizes were converted to
+relative units so that the entire scale follows one variable. Panels use a dark navy surface with
+a light text colour and a cyan accent for state; semantic colours are reserved for line status
+(green, amber, red, dark red and grey). The layout is responsive: below the large breakpoint the
+navigation moves to a top bar, the left filter panel becomes a full-width overlay and the detail
+panel docks to the bottom. The filter panel scrolls independently from the map, and its children
+do not shrink, so the last filter is always reachable on a short laptop screen.
+
+The map is keyboard-accessible through the surrounding controls; station and line selection can
+also be driven from the search box and from deep links. The report route is print-first: it hides
+the application chrome, forces a white background and keeps the report header, which is what makes
+the exported PDF legible on paper.
+
+\subsection{Printable report}
+
+\texttt{/report} is a dedicated route with a print stylesheet. It contains the network summary,
+the line table, active alerts, recent history, data health and, since the November 2026 release,
+an inline vector map of the network and six maps of the principal lines. The exported PDF is
+produced by the browser print pipeline; the route is not a server-side PDF service. The print
+stylesheet forces a white background, keeps the report header and avoids splitting map figures
+across pages.

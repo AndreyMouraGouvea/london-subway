@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,
+  ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf
+]
+\setsansfont{lmsans10-regular.otf}[
+  BoldFont=lmsans10-bold.otf,
+  ItalicFont=lmsans10-oblique.otf,
+  BoldItalicFont=lmsans10-boldoblique.otf
+]
+\setmonofont{lmmono10-regular.otf}
+
+\usepackage[english]{babel}
+\usepackage[margin=2.4cm,top=2.6cm,bottom=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{navy}{HTML}{0A1523}
+\definecolor{navysoft}{HTML}{243447}
+\definecolor{brass}{HTML}{B08A1E}
+\definecolor{cyan}{HTML}{2CA9C9}
+\definecolor{muted}{HTML}{5A6B7C}
+\definecolor{rule}{HTML}{D8DEE6}
+\definecolor{tint}{HTML}{F5F7FA}
+\definecolor{ok}{HTML}{2E7D5B}
+\definecolor{warn}{HTML}{B07A12}
+\definecolor{bad}{HTML}{B3261E}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.08}
+
+\titleformat{\section}
+  {\sffamily\Large\bfseries\color{navy}}{\thesection}{0.65em}{}
+\titleformat{\subsection}
+  {\sffamily\large\bfseries\color{navysoft}}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt minus 1pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}Vidrey's Report --- Railway Audits}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}London Digital Twin}
+\fancyfoot[C]{\footnotesize\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\sffamily\color{muted}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\hypersetup{
+  pdftitle={London Digital Twin: Architecture, Data Pipeline and Operational Assurance},
+  pdfauthor={Andrey Moura Gouvêa; Vitor Nogueira de Toledo},
+  pdfsubject={Technical report prepared by Vidrey's Report --- Railway Audits},
+  pdfkeywords={London Digital Twin, TfL, Supabase, PostGIS, digital twin, data quality, MapLibre}
+}
+
+\input{dados/macros.tex}
+
+\newcommand{\BrandName}{Vidrey's Report --- Railway Audits}
+\newcommand{\ReportTitle}{London Digital Twin}
+\newcommand{\ReportSubtitle}{Technical Report: Architecture, Data Pipeline and Operational Assurance}
+
+\begin{document}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{0.4cm}
+  \includegraphics[width=104mm]{assets/vidrey-logo-light.pdf}
+
+  \vspace{1.4cm}
+  {\sffamily\large\bfseries\color{navy}LONDON SUBWAY\par}
+  \vspace{0.35cm}
+  {\color{brass}\rule{28mm}{0.6pt}\par}
+
+  \vfill
+
+  {\sffamily\bfseries\fontsize{30}{34}\selectfont\color{navy}\ReportTitle\par}
+  \vspace{0.45cm}
+  {\sffamily\fontsize{15}{20}\selectfont\color{navysoft}\ReportSubtitle\par}
+
+  \vspace{1.1cm}
+  {\large Andrey Moura Gouvêa \quad---\quad RA 270072\par}
+  \vspace{0.25cm}
+  {\large Vitor Nogueira de Toledo \quad---\quad RA 255661\par}
+
+  \vspace{0.9cm}
+  {\small\color{muted}
+    \href{https://www.linkedin.com/in/andrey-gouv\%C3\%AAa-192b65336/}{linkedin.com/in/andrey-gouvêa-192b65336}\par
+    \vspace{0.12cm}
+    \href{https://www.linkedin.com/in/vitor-nogueira-df/}{linkedin.com/in/vitor-nogueira-df}\par
+  }
+
+  \vfill
+
+  {\sffamily\small\bfseries\color{navy}Prepared by \BrandName\par}
+  \vspace{0.2cm}
+  {\small\color{muted}Independent technical report\par}
+  \vspace{0.2cm}
+  {\small\color{muted}\ReportDate\par}
+
+  \vspace{0.9cm}
+  {\footnotesize\color{muted}
+    This report is independent. It is not affiliated with, endorsed or sponsored by Transport for
+    London. Data is published by Transport for London under the Open Government Licence v3.0.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\input{secoes/01-introducao}
+\input{secoes/02-arquitetura}
+\input{secoes/03-dados}
+\input{secoes/04-modelo}
+\input{secoes/05-api}
+\input{secoes/06-frontend}
+\input{secoes/07-analitica}
+\input{secoes/08-resultados}
+\input{secoes/09-seguranca}
+\input{secoes/10-operacao}
+\input{secoes/11-validacao}
+\input{secoes/12-limitacoes}
+
+\appendix
+\input{secoes/A-apendice}
+
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+
+\end{document}

@@ -1,0 +1,72 @@
+\section{Public API}
+\label{sec:api}
+
+\subsection{Contract}
+
+Every endpoint returns the same envelope. A successful response contains \texttt{data}, a
+\texttt{meta} object and no \texttt{error}. A failed response contains \texttt{data: null}, a
+\texttt{meta} object with \texttt{dataSourceStatus = unavailable} and an \texttt{error} with a
+stable code. The metadata is not optional: it carries the request identifier, the schema version,
+the source, the fetch and cache timestamps, the age in seconds, the freshness flag and a quality
+classification.
+
+\begin{verbatim}
+{
+  "data": { ... },
+  "meta": {
+    "source": "tfl-unified-api",
+    "fetchedAt": "2026-11-30T18:18:03Z",
+    "cachedAt": "2026-11-30T18:18:03Z",
+    "cacheTtlSeconds": 60,
+    "isStale": false,
+    "dataSourceStatus": "cached",
+    "ageSeconds": 82,
+    "schemaVersion": "1.0",
+    "dataQuality": "reported"
+  }
+}
+\end{verbatim}
+
+\subsection{Endpoints}
+
+Table~\ref{tab:endpoints} summarises the public surface. The API is intentionally granular: the
+control room needs the network, status, disruptions, line detail and station detail; the dashboard
+needs the summary and the history; the analytical views need the graph, footfall, annual counts,
+boardings and per-station profiles. There is no generic query endpoint and no SQL passthrough.
+
+\input{tabelas/tab-endpoints}
+
+\begin{table}[H]
+  \centering
+  \caption{Metadata fields present in every API response}
+  \label{tab:metadata}
+  \small
+  \begin{tabular}{@{}p{3.5cm}p{8.4cm}p{3.6cm}@{}}
+    \toprule
+    Field & Meaning & Example \\
+    \midrule
+    \texttt{source} & Origin of the value: TfL API, open data, derived or cache & \texttt{tfl-unified-api} \\
+    \texttt{fetchedAt} & Time the upstream observation was collected & \texttt{2026-11-30T18:18:03Z} \\
+    \texttt{cachedAt} & Time the value was written to or read from cache & \texttt{2026-11-30T18:18:03Z} \\
+    \texttt{cacheTtlSeconds} & Freshness budget for this endpoint & \texttt{60} \\
+    \texttt{isStale} & Whether the cache age exceeds the TTL & \texttt{false} \\
+    \texttt{dataSourceStatus} & Live, cached, stale, unavailable or unconfigured & \texttt{cached} \\
+    \texttt{ageSeconds} & Age of the observation at response time & \texttt{82} \\
+    \texttt{schemaVersion} & Version of the response contract & \texttt{1.0} \\
+    \texttt{dataQuality} & Reported, derived, historical, scenario or unknown & \texttt{reported} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Caching and failure behaviour}
+
+Cache TTLs range from 30 seconds for arrivals to 24 hours for historical datasets. The status
+endpoint uses a 60-second TTL against a two-minute sync cadence, which means a snapshot can be
+flagged \texttt{isStale} while still being current. This is deliberate: the flag describes the
+cache age, not the reliability of the underlying observation. The interface shows both the
+timestamp and the age, so the operator can distinguish a stale cache from an unavailable feed.
+
+CORS is an allowlist, not a wildcard. The origin is normalised to lower case before comparison
+because browsers lowercase the host in the \texttt{Origin} header. A disallowed origin receives a
+structured 403 rather than a permissive response. The API also rejects unknown routes with a 404
+envelope, so a broken deployment is visible as JSON rather than as an HTML error page.

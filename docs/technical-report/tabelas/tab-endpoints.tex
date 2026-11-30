@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\caption{Public API surface and cache policy}
+\label{tab:endpoints}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Endpoint & Purpose & TTL \\
+\midrule
+/network & Lines, stations and geometry & 60 s \\
+/network/status & Current line status and summary & 60 s \\
+/lines, /lines/:id & Line summaries and detail & 60 s \\
+/stations/:id & Station detail, facilities, entrances & 300 s \\
+/stations/:id/arrivals & Live arrival predictions & 30 s \\
+/disruptions & Active disruptions & 60 s \\
+/dashboard/summary & Aggregated operational summary & 60 s \\
+/dashboard/history & Hourly history & 300 s \\
+/analytics/network & Topology, accessibility, scenarios & 300 s \\
+/analytics/footfall/* & Footfall summary and per station & 24 h \\
+/analytics/annual/summary & Annual entries and exits & 24 h \\
+/analytics/boardings & NUMBAT annual boardings & 24 h \\
+/data-health & Sources, jobs and retention & 300 s \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize All responses use the same envelope: data, meta and optional error.}
+\end{table}

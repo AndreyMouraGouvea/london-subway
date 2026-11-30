@@ -1,0 +1,39 @@
+\section{Security and privacy}
+\label{sec:security}
+
+\subsection{Read-only by construction}
+
+The public API exposes read-only endpoints. The database grants \texttt{SELECT} on the data tables
+to \texttt{anon} and \texttt{authenticated} and has no public write policy. The service role is
+used by ingestion and by the API server runtime, never by the browser. The Supabase anon key is
+public by design, but it cannot write.
+
+\subsection{Authentication}
+
+The account area uses Supabase Auth with email and password. Favourites and alert subscriptions
+are protected by row-level security scoped to \texttt{auth.uid() = user\_id}; the profile trigger is
+security definer. In the current deployment, email confirmation is disabled because no SMTP
+provider is configured (\texttt{mailer\_autoconfirm}). This is acceptable for a demo but not for a
+public product: a sign-up completes without proving ownership of the address. The report records
+this as a configuration risk, not as an API defect.
+
+\subsection{Transport and origins}
+
+CORS is an exact allowlist with case-insensitive host comparison. The origin must match the
+published frontend, and a request without an origin is treated as a server-to-server call. The
+allowlist is stored as an Edge Function secret; it is not read from the client. Supabase enforces
+TLS on the API and the Realtime channel.
+
+\subsection{Credential hygiene}
+
+Three credentials require operational discipline: the Supabase access token used by the CLI, the
+database password and the TfL application key. The access token and the database password were
+shared during setup and should be rotated; the TfL key is optional but removes the anonymous rate
+limit. No credential is stored in the repository, and the frontend bundle contains only the anon
+key. The generated PDFs and slides do not contain secrets.
+
+\subsection{Privacy}
+
+The public data contains no personal information. The account area stores an email address and the
+user's favourites/subscriptions; it does not store location history or device identifiers. Browser
+notifications are local to the browser and are not delivered by a push service.

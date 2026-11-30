@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\caption{Recent scheduled sync jobs}
+\label{tab:jobs}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Job & Status & Duration (ms) & Records upserted \\
+\midrule
+sync-status & success & 8128 & 3 \\
+sync-disruptions & success & 5457 & 84 \\
+sync-status & success & 4667 & 13 \\
+sync-status & success & 8037 & 7 \\
+sync-status & success & 4064 & 3 \\
+sync-disruptions & success & 2256 & 73 \\
+sync-status & success & 5156 & 14 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Every scheduled run writes a job record; the health endpoint exposes the latest ten.}
+\end{table}
