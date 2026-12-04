@@ -7,12 +7,12 @@ layout.
 ## Outputs
 
 ```text
-docs/technical-report/relatorio-tecnico.pdf                     22 pages, A4
-docs/technical-report/apresentacao/vidreys-report_london-digital-twin.pdf   16 slides, 1280×720
-docs/technical-report/apresentacao-tecnica/vidreys-report_london-digital-twin-technical.pdf  16 slides, technical companion
-docs/technical-report/assets/vidrey-logo-dark.svg               slides
-docs/technical-report/assets/vidrey-logo-light.svg              report
-docs/technical-report/assets/vidrey-logo-light.pdf              LaTeX cover
+docs/technical_report/relatorio-tecnico.pdf                     22 pages, A4
+docs/technical_report/apresentacao/vidreys-report_london-digital-twin.pdf   16 slides, 1280×720
+docs/technical_report/apresentacao-tecnica/vidreys-report_london-digital-twin-technical.pdf  16 slides, technical companion
+docs/technical_report/assets/vidrey-logo-dark.svg               slides
+docs/technical_report/assets/vidrey-logo-light.svg              report
+docs/technical_report/assets/vidrey-logo-light.pdf              LaTeX cover
 ```
 
 The intermediate `main.pdf` is ignored; the delivered report is the copy
@@ -22,18 +22,18 @@ The intermediate `main.pdf` is ignored; the delivered report is the copy
 
 ```bash
 # Data, counts, figures, tables and production screenshots
-python docs/technical-report/gerar_relatorio.py
+python docs/technical_report/gerar_relatorio.py
 
 # LaTeX (Tectonic is outside PATH on this machine)
-cd docs/technical-report
+cd docs/technical_report
 tectonic main.tex
 copy main.pdf relatorio-tecnico.pdf
 
 # Slides (HTML → PDF + overflow audit)
-python docs/technical-report/apresentacao/gerar_apresentacao.py
+python docs/technical_report/apresentacao/gerar_apresentacao.py
 
 # Technical companion deck
-python docs/technical-report/apresentacao-tecnica/gerar_apresentacao_tecnica.py
+python docs/technical_report/apresentacao-tecnica/gerar_apresentacao_tecnica.py
 ```
 
 `gerar_relatorio.py --skip-screens` refreshes data/figures without recapturing the UI.
@@ -111,6 +111,9 @@ annual formulas, boardings, topology/scenarios, disruption persistence, operatin
 demand/footfall tables, data health, takeaways and thank you. Limitations appear only as
 footnotes (step-free 0/509, 2017 vintage, footfall lag), reflecting the client's request to keep
 them out of the report body.
+
+This deck intentionally uses a larger type scale than the main deck: body 14.5 px, tables
+13.5 px, footnotes 11.5 px and stat values 34 px. Chart heights are reduced to keep 720 px.
 
 ## Pitfalls
 

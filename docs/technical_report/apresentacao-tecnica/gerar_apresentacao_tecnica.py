@@ -79,6 +79,29 @@ TECH_CSS = r"""
 .footnote strong { color: var(--muted); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+/* Technical companion: escala tipográfica maior (só este deck). */
+.sub { font-size: 17px; }
+h2 { font-size: 36px; }
+.kicker { font-size: 12.5px; }
+.lede { font-size: 15.5px; }
+.panel p { font-size: 14.5px; }
+ul.tight li { font-size: 14.5px; }
+table { font-size: 13.5px; }
+th { font-size: 10.5px; }
+.footnote { font-size: 11.5px; }
+.figure figcaption { font-size: 11.5px; }
+.stat .label { font-size: 11px; }
+.stat .hint { font-size: 11px; }
+.stat .value { font-size: 34px; }
+.formula { font-size: 26px; }
+.formula-card .label { font-size: 10.5px; }
+.callout { font-size: 13.5px; }
+.s-foot { font-size: 10.5px; }
+.chip { font-size: 10.5px; }
+.flow .node h4 { font-size: 11.5px; }
+.flow .node strong { font-size: 15px; }
+.flow .node p { font-size: 12.5px; }
 """
 
 
@@ -343,7 +366,7 @@ def build(data: dict) -> str:
             "The map is the primary surface",
             "Line and station selection, filters and detail panels share one model; Realtime pushes changes and a 60-second poll is the fallback.",
             """
-      <img class="shot" src="../figuras/telas/cco.png" alt="Control room" style="height:396px; object-fit:cover; object-position:top" />
+      <img class="shot" src="../figuras/telas/cco.png" alt="Control room" style="height:368px; object-fit:cover; object-position:top" />
       <p class="lede" style="margin-top:8px">React 18 + Vite + TypeScript + Tailwind + MapLibre · GitHub Pages under <span class="mono">/london-subway/</span> · 18 px root scale · printable <span class="mono">/report</span>.</p>""",
         )
     )
@@ -366,7 +389,7 @@ def build(data: dict) -> str:
         <div class="formula-card">
           <p class="label">Annual counts</p>
           <p class="formula">A<sub>s</sub> = annual entries + exits<sub>s</sub></p>
-          <p class="formula" style="font-size:20px">Window: {footfall.get('firstDate')} → {footfall.get('latestDate')}</p>
+          <p class="formula" style="font-size:22px">Window: {footfall.get('firstDate')} → {footfall.get('latestDate')}</p>
         </div>
       </div>
       <div class="grid g4" style="margin-top:16px">
@@ -399,7 +422,7 @@ def build(data: dict) -> str:
         <div class="formula-card">
           <p class="label">Annualised boardings</p>
           <p class="formula">B<sub>y</sub> = <span class="sum">Σ</span><sub>ℓ</sub> b<sub>ℓ,y</sub></p>
-          <p class="formula" style="font-size:20px">{compact(boardings.get('total'), 2)} annualised across the network</p>
+          <p class="formula" style="font-size:22px">{compact(boardings.get('total'), 2)} annualised across the network</p>
         </div>
         <div class="panel">
           <h3>Top lines · {boardings.get('latestYear')}</h3>
@@ -407,7 +430,7 @@ def build(data: dict) -> str:
         </div>
       </div>
       <figure class="figure" style="margin-top:12px; text-align:center">
-        <img src="../figuras/fig-boardings-dark.png" alt="Boardings" style="width:auto; height:170px; margin:0 auto; border:0" />
+        <img src="../figuras/fig-boardings-dark.png" alt="Boardings" style="width:auto; height:156px; margin:0 auto; border:0" />
         <figcaption>NUMBAT annualised boardings; not real-time demand.</figcaption>
       </figure>""",
         )
@@ -427,7 +450,7 @@ def build(data: dict) -> str:
           <p class="label">Graph and failure</p>
           <p class="formula">G = (V, E)</p>
           <p class="formula">impact(ℓ) = stations outside the largest component(G − ℓ)</p>
-          <p class="formula" style="font-size:19px">Articulation v: G − v increases components</p>
+          <p class="formula" style="font-size:21px">Articulation v: G − v increases components</p>
         </div>
         <figure class="figure">
           <img src="../figuras/fig-impacto-dark.png" alt="Line impact" style="height:215px; object-fit:contain" />
@@ -457,7 +480,7 @@ def build(data: dict) -> str:
         <p class="formula">r<sub>ℓ</sub> = |&#123;buckets where ℓ ∉ good service&#125;| / |&#123;observed buckets&#125;|</p>
       </div>
       <figure class="figure" style="margin-top:14px; text-align:center">
-        <img src="../figuras/fig-historico-dark.png" alt="History" style="width:auto; height:205px; margin:0 auto; border:0" />
+        <img src="../figuras/fig-historico-dark.png" alt="History" style="width:auto; height:188px; margin:0 auto; border:0" />
         <figcaption>Hourly status composition. The overnight closure band is the scheduled service pattern.</figcaption>
       </figure>
       <div class="grid g3" style="margin-top:10px">

@@ -18,6 +18,6 @@ apps/web/.vite/
 apps/web/public/maplibre-gl-worker.mjs
 supabase/functions/api/index.bundle.js
 supabase/functions/api/index.bundle.js.map
-docs/technical-report/main.pdf
+docs/technical_report/main.pdf
 __pycache__/
 *.pyc

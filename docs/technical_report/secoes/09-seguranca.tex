@@ -13,9 +13,7 @@ public by design, but it cannot write.
 The account area uses Supabase Auth with email and password. Favourites and alert subscriptions
 are protected by row-level security scoped to \texttt{auth.uid() = user\_id}; the profile trigger is
 security definer. In the current deployment, email confirmation is disabled because no SMTP
-provider is configured (\texttt{mailer\_autoconfirm}). This is acceptable for a demo but not for a
-public product: a sign-up completes without proving ownership of the address. The report records
-this as a configuration risk, not as an API defect.
+provider is configured (\texttt{mailer\_autoconfirm}).
 
 \subsection{Transport and origins}
 

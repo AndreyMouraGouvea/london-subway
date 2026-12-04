@@ -206,26 +206,26 @@ As contagens de linhas são lidas com a chave anon pública e RLS (`Prefer: coun
 
 ```bash
 # 1. Dados, figuras, tabelas e capturas de produção
-python docs/technical-report/gerar_relatorio.py
+python docs/technical_report/gerar_relatorio.py
 
 # 2. Relatório LaTeX (Tectonic está fora do PATH)
-cd docs/technical-report
+cd docs/technical_report
 tectonic main.tex
 copy main.pdf relatorio-tecnico.pdf
 
 # 3. Apresentação (HTML 1280x720 -> PDF, com auditoria de overflow)
-python docs/technical-report/apresentacao/gerar_apresentacao.py
+python docs/technical_report/apresentacao/gerar_apresentacao.py
 
 # 4. Apresentação técnica complementar (16 slides)
-python docs/technical-report/apresentacao-tecnica/gerar_apresentacao_tecnica.py
+python docs/technical_report/apresentacao-tecnica/gerar_apresentacao_tecnica.py
 ```
 
 Entregáveis:
 
-- `docs/technical-report/relatorio-tecnico.pdf` — relatório de 22 páginas, 10 secções + apêndices (secções 11/12 removidas a pedido), capa Vidrey's Report — Railway Audits, autores, RAs, LinkedIn, instituição “London Subway”.
-- `docs/technical-report/apresentacao/vidreys-report_london-digital-twin.pdf` — 16 slides no layout escuro do CCO, com mapas, gráficos, capturas reais e slide final de agradecimento.
-- `docs/technical-report/apresentacao-tecnica/vidreys-report_london-digital-twin-technical.pdf` — 16 slides técnicos: arquitetura, modelo de dados, API, fórmulas analíticas e resultados; limitações apenas em notas de rodapé.
-- `docs/technical-report/assets/vidrey-logo-{dark,light}.svg` e `vidrey-logo-light.pdf` — novo logótipo vetorial.
+- `docs/technical_report/relatorio-tecnico.pdf` — relatório de 22 páginas, 10 secções + apêndices (secções 11/12 removidas a pedido), capa Vidrey's Report — Railway Audits, autores, RAs, LinkedIn, instituição “London Subway”.
+- `docs/technical_report/apresentacao/vidreys-report_london-digital-twin.pdf` — 16 slides no layout escuro do CCO, com mapas, gráficos, capturas reais e slide final de agradecimento.
+- `docs/technical_report/apresentacao-tecnica/vidreys-report_london-digital-twin-technical.pdf` — 16 slides técnicos: arquitetura, modelo de dados, API, fórmulas analíticas e resultados; limitações apenas em notas de rodapé.
+- `docs/technical_report/assets/vidrey-logo-{dark,light}.svg` e `vidrey-logo-light.pdf` — novo logótipo vetorial.
 
 Os scripts usam a API pública e a chave anon com RLS; não há segredos. O relatório e a apresentação consomem o mesmo `dados/resumo.json`. O Tectonic está em `%LOCALAPPDATA%\tectonic\tectonic.exe`; se não estiver no PATH, use o caminho completo. Detalhes: `.opencode/skills/london-digital-twin/references/technical-report.md`.
 

@@ -168,10 +168,10 @@ Or run `scripts/sync-local.ps1`.
   database password were shared in chat during setup and still need rotating.
 - Client-facing briefing: `npm run briefing` builds the Vidrey's Report deck and
   exports `/report`. See `references/briefing.md`.
-- Technical report and presentation: `python docs/technical-report/gerar_relatorio.py`
-  and `python docs/technical-report/apresentacao/gerar_apresentacao.py`;
+- Technical report and presentation: `python docs/technical_report/gerar_relatorio.py`
+  and `python docs/technical_report/apresentacao/gerar_apresentacao.py`;
   the technical companion is built with
-  `python docs/technical-report/apresentacao-tecnica/gerar_apresentacao_tecnica.py`. See
+  `python docs/technical_report/apresentacao-tecnica/gerar_apresentacao_tecnica.py`. See
   `references/technical-report.md`.
 
 ## Current data shape (Phase 2 validated)
